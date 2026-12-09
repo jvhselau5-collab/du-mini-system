@@ -1,7 +1,8 @@
+import BrandLogo from '../../components/brand-logo'
 import { Suspense } from 'react'
 import { redirect } from 'next/navigation'
 import { createClient } from '../../lib/supabase/server'
-import { Scissors, ShieldCheck, LogOut } from 'lucide-react'
+import { ShieldCheck, LogOut } from 'lucide-react'
 
 async function DashboardContent() {
   const supabase = await createClient()
@@ -52,7 +53,7 @@ async function DashboardContent() {
       <header className="flex items-center justify-between border-b border-neutral-800 pb-5">
 
         <div className="flex items-center gap-3">
-          <Scissors className="text-[#D4AF37]" size={30} />
+          <BrandLogo size={48} />
 
           <div>
             <h1 className="font-black text-[#D4AF37] text-xl">

@@ -1,9 +1,10 @@
 'use client'
 
+import BrandLogo from '../../components/brand-logo'
+
 import { useState, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
 import {
-  Scissors,
   Mail,
   Lock,
   Eye,
@@ -75,7 +76,7 @@ export default function LoginPage() {
 
       <div className="text-center mb-8">
         <div className="flex justify-center mb-4">
-          <Scissors size={48} className="text-[#D4AF37]" />
+          <BrandLogo size={150} />
         </div>
 
         <h1 className="text-5xl font-black tracking-tight text-[#D4AF37]">

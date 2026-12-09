@@ -79,17 +79,11 @@ export default function LoginPage() {
           <BrandLogo size={150} />
         </div>
 
-        <h1 className="text-5xl font-black tracking-tight text-[#D4AF37]">
-          DU MINI
-        </h1>
+        
 
-        <p className="text-sm tracking-[0.6em] mt-2">
-          SYSTEM
-        </p>
+        
 
-        <p className="text-neutral-500 text-sm mt-4">
-          Gestão inteligente para barbearia
-        </p>
+        
       </div>
 
       <div className="w-full max-w-md rounded-2xl border border-[#D4AF37]/20 bg-[#141414] p-7 shadow-2xl">

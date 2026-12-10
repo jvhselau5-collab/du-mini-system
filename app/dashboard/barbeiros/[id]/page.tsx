@@ -1,3 +1,5 @@
+import BarberHoursForm from '../../../../components/dashboard/barber-hours-form'
+import BarberPhoto from '../../../../components/dashboard/barber-photo'
 import Link from 'next/link'
 import { redirect, notFound } from 'next/navigation'
 import { createClient } from '../../../../lib/supabase/server'
@@ -33,7 +35,7 @@ export default async function BarberDetailsPage({
 
       supabase
         .from('barbers')
-        .select('id, name, phone, active, calendar_color')
+        .select('id, name, phone, active, calendar_color, photo_url')
         .eq('id', id)
         .maybeSingle(),
 
@@ -63,6 +65,24 @@ export default async function BarberDetailsPage({
   }
 
   if (!barberResult.data) notFound()
+
+
+  const hoursResult = await supabase
+    .from('working_hours')
+    .select('weekday, start_time, end_time, active')
+    .eq('barber_id', id)
+    .order('weekday')
+    .order('start_time')
+
+  if (hoursResult.error) {
+    return (
+      <p className="text-red-400">
+        Não foi possível carregar os horários.
+      </p>
+    )
+  }
+
+  const hours = hoursResult.data || []
 
   const barber = barberResult.data
   const services = servicesResult.data || []
@@ -105,6 +125,20 @@ export default async function BarberDetailsPage({
         </div>
 
       </header>
+
+      <BarberPhoto
+        barberId={barber.id}
+        name={barber.name}
+        photoUrl={barber.photo_url}
+        color={barber.calendar_color}
+      />
+
+      <BarberHoursForm
+        barberId={barber.id}
+        hours={hours}
+      />
+
+
 
       <section>
 

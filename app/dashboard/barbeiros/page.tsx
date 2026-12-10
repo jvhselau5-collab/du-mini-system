@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { createClient } from '../../../lib/supabase/server'
 import BarberForm from '../../../components/dashboard/barber-form'
@@ -135,6 +136,13 @@ export default async function BarbersPage() {
             <div className="flex flex-wrap gap-2">
 
               <BarberForm barber={barber} />
+              <Link
+                href={`/dashboard/barbeiros/${barber.id}`}
+                className="flex items-center justify-center rounded-xl bg-[#D4AF37] px-4 py-3 text-sm font-bold text-black"
+              >
+                Configurar
+              </Link>
+
 
               <form action={toggleBarber}>
                 <input

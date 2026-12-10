@@ -63,7 +63,6 @@ export async function saveBarber(formData: FormData) {
   }
 
   revalidatePath('/dashboard/barbeiros')
-  redirect('/dashboard/barbeiros')
 }
 
 export async function toggleBarber(formData: FormData) {

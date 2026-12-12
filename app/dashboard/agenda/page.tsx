@@ -1,9 +1,8 @@
-
 import { redirect } from 'next/navigation'
 import { createClient } from '../../../lib/supabase/server'
-import { Construction } from 'lucide-react'
+import AgendaCalendar from '../../../components/dashboard/agenda-calendar'
 
-export default async function ModulePage() {
+export default async function AgendaPage() {
   const supabase = await createClient()
 
   const { data: { user } } =
@@ -19,29 +18,29 @@ export default async function ModulePage() {
 
   if (
     !profile?.active ||
-    !["admin","cashier","barber"].includes(profile.role)
-  ) redirect('/dashboard')
+    !['admin', 'cashier', 'barber'].includes(profile.role)
+  ) {
+    redirect('/dashboard')
+  }
+
+  const { data: barbers, error } = await supabase
+    .from('barbers')
+    .select('id, name, photo_url, calendar_color')
+    .eq('active', true)
+    .order('name')
+
+  if (error) {
+    return (
+      <p className="text-red-400">
+        Não foi possível carregar os barbeiros.
+      </p>
+    )
+  }
 
   return (
-    <div className="space-y-6">
-      <h2 className="text-3xl font-bold">Agenda</h2>
-
-      <div className="bg-[#141414] border border-neutral-800 rounded-2xl p-12 text-center">
-
-        <Construction
-          size={42}
-          className="mx-auto text-[#D4AF37] mb-4"
-        />
-
-        <h3 className="text-xl font-bold">
-          Módulo em desenvolvimento
-        </h3>
-
-        <p className="text-neutral-400 mt-2">
-          Este módulo será implementado nas próximas etapas.
-        </p>
-
-      </div>
-    </div>
+    <AgendaCalendar
+      barbers={barbers || []}
+      role={profile.role}
+    />
   )
 }
